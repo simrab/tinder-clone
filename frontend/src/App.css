@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@reference 'tailwindcss';
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  @apply bg-gradient-to-r from-[#e66465] to-[#9198e5] overflow-hidden select-none bg-amber-700
+}
+
+@media screen and (max-width: 1200px) {
+  body {
+   @apply select-none 
+  }
+}

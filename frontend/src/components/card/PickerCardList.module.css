@@ -1,0 +1,13 @@
+@reference "tailwindcss";
+
+.fix_container {
+  @apply overflow-hidden;
+}
+
+.card {
+  @apply absolute top-0 left-0 w-full h-[94%];
+
+  &.active {
+    @apply pointer-events-auto origin-center transition-all;
+  }
+}

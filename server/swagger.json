@@ -1,0 +1,202 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Tinder Copy API",
+    "version": "1.0.0",
+    "description": "REST API for user matches."
+  },
+  "servers": [
+    { "url": "http://localhost:3000" }
+  ],
+  "paths": {
+    "/api/matches": {
+      "get": {
+        "summary": "Get matched users",
+        "responses": {
+          "200": {
+            "description": "List of matched users",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsersResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add user to matches",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "user_id": { "type": "integer" }
+                    },
+                    "required": ["user_id"]
+                  },
+                  {
+                    "$ref": "#/components/schemas/User"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User added to matches",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "user": { "type": "object" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/matches/reset": {
+      "delete": {
+        "summary": "Reset all matches",
+        "description": "Removes all users from the matches list",
+        "responses": {
+          "200": {
+            "description": "All matches reset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UsersResponse": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/User" }
+          },
+          "info": {
+            "type": "object",
+            "properties": {
+              "results": { "type": "integer" },
+              "page": { "type": "integer" },
+              "version": { "type": "string" }
+            }
+          }
+        }
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "gender": { "type": "string" },
+          "name": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "first": { "type": "string" },
+              "last": { "type": "string" }
+            }
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "street": {
+                "type": "object",
+                "properties": {
+                  "number": { "type": "integer" },
+                  "name": { "type": "string" }
+                }
+              },
+              "city": { "type": "string" },
+              "state": { "type": "string" },
+              "country": { "type": "string" },
+              "postcode": { "type": "string" },
+              "coordinates": {
+                "type": "object",
+                "properties": {
+                  "latitude": { "type": "string" },
+                  "longitude": { "type": "string" }
+                }
+              },
+              "timezone": {
+                "type": "object",
+                "properties": {
+                  "offset": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          },
+          "email": { "type": "string" },
+          "login": {
+            "type": "object",
+            "properties": {
+              "uuid": { "type": "string" },
+              "username": { "type": "string" },
+              "password": { "type": "string" },
+              "salt": { "type": "string" },
+              "md5": { "type": "string" },
+              "sha1": { "type": "string" },
+              "sha256": { "type": "string" }
+            }
+          },
+          "dob": {
+            "type": "object",
+            "properties": {
+              "date": { "type": "string" },
+              "age": { "type": "integer" }
+            }
+          },
+          "registered": {
+            "type": "object",
+            "properties": {
+              "date": { "type": "string" },
+              "age": { "type": "integer" }
+            }
+          },
+          "phone": { "type": "string" },
+          "cell": { "type": "string" },
+          "id": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "value": { "type": "string" }
+            }
+          },
+          "picture": {
+            "type": "object",
+            "properties": {
+              "large": { "type": "string" },
+              "medium": { "type": "string" },
+              "thumbnail": { "type": "string" }
+            }
+          },
+          "nat": { "type": "string" }
+        }
+      }
+    }
+  }
+}

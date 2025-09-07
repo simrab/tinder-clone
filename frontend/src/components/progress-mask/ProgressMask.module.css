@@ -1,0 +1,43 @@
+@reference "tailwindcss";
+
+.good {
+  @apply bg-green-500;
+
+  .circle_wrap {
+    @apply left-5;
+  }
+
+  .bar {
+    @apply stroke-green-500;
+  }
+}
+
+.bad {
+  @apply bg-red-500;
+
+  .circle_wrap {
+    @apply right-5;
+  }
+
+  .bar {
+    @apply stroke-red-500;
+  }
+}
+
+.circle_wrap {
+  @apply absolute top-5 text-[0px];
+
+  .circle_progress {
+    @apply transform -rotate-90;
+  }
+
+  .bar {
+    @apply fill-none;
+  }
+
+  .bar {
+    @apply stroke-amber-50 opacity-100 transition-opacity duration-300 ease-out;
+    stroke-linecap: round;
+    stroke-width: 4px;
+  }
+}
